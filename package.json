@@ -1,0 +1,22 @@
+{
+  "name": "projeto_tailwind",
+  "version": "1.0.0",
+  "description": "Projeto HTML simples com Tailwind CSS e Docker",
+  "main": "index.js",
+  "scripts": {
+    "dev:css": "tailwindcss -i ./src/styles/input.css -o ./src/output.css --watch",
+    "dev:css:docker": "mkdir -p ./dist && tailwindcss -i ./src/styles/input.css -o ./dist/output.css --watch=always",
+    "dev:web": "node ./scripts/dev-web.mjs",
+    "dev": "concurrently -k -n css,web -c cyan,green \"npm:dev:css\" \"npm:dev:web\"",
+    "build:css": "mkdir -p ./dist && tailwindcss -i ./src/styles/input.css -o ./dist/output.css --minify",
+    "build": "npm run build:css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.1",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.2.1"
+  }
+}
